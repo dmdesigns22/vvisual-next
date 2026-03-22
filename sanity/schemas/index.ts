@@ -1,7 +1,8 @@
-import { heroItem } from "./heroItem";
-import { project } from "./project";
-import { archiveItem } from "./archiveItem";
-import { information } from "./information";
-import { settings } from "./settings";
+import { siteSettings } from "./siteSettings";
+import { model } from "./model";
+import { work } from "./work";
+import { locationPage } from "./locationPage";
+import { contactPage } from "./contactPage";
+import { page } from "./page";
 
-export const schemaTypes = [heroItem, project, archiveItem, information, settings];
+export const schemaTypes = [siteSettings, model, work, locationPage, contactPage, page];
