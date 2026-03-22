@@ -1,87 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
 
 interface NavigationProps {
-  email?: string;
-  instagramUrl?: string;
-  instagramHandle?: string;
-  location?: string;
+  onMenuOpen: () => void;
+  logoSvg?: string;
 }
 
-export default function Navigation({
-  email = "serenacongiu.info@gmail.com",
-  instagramUrl = "https://www.instagram.com/serena_congiu/",
-  instagramHandle = "Instagram",
-  location = "Milan, IT",
-}: NavigationProps) {
-  const pathname = usePathname();
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    nav.classList.remove("navigation--not-loaded");
-    const items = nav.querySelectorAll<HTMLElement>(".navigation__left-buttons, .navigation__right-buttons");
-    items.forEach((el, i) => {
-      setTimeout(() => {
-        el.style.opacity = "1";
-        el.style.transform = "translateX(0)";
-      }, 100 + i * 60);
-    });
-  }, []);
-
+export default function Navigation({ onMenuOpen, logoSvg }: NavigationProps) {
   return (
-    <nav className="navigation navigation--not-loaded" ref={navRef}>
-      <div className="navigation__wrapper">
-        <div className="navigation__left-buttons navigation__home">
-          <Link href="/" className={pathname === "/" ? "active" : ""}>
-            <span>
-              [&nbsp;&nbsp;]<span className="navigation__dot" />
-            </span>{" "}
-            Home
-          </Link>
-        </div>
-        <div className="navigation__left-buttons navigation__info">
-          <Link href="/information" className={pathname === "/information" ? "active" : ""}>
-            <span>
-              [&nbsp;&nbsp;]<span className="navigation__dot" />
-            </span>{" "}
-            Information
-          </Link>
-        </div>
-        <div className="navigation__left-buttons navigation__projects">
-          <Link href="/projects" className={pathname === "/projects" || pathname.startsWith("/projects/") ? "active" : ""}>
-            <span>
-              [&nbsp;&nbsp;]<span className="navigation__dot" />
-            </span>{" "}
-            Projects
-          </Link>
-        </div>
-        <div className="navigation__left-buttons navigation__archive">
-          <Link href="/archive" className={pathname === "/archive" ? "active" : ""}>
-            <span>
-              [&nbsp;&nbsp;]<span className="navigation__dot" />
-            </span>{" "}
-            Archive
-          </Link>
-        </div>
-        <div className="navigation__right-buttons navigation__email">
-          <a href={`mailto:${email}`} rel="noreferrer">
-            Info[at]{email}
-          </a>
-        </div>
-        <div className="navigation__right-buttons navigation__instagram">
-          <a href={instagramUrl} target="_blank" rel="noreferrer">
-            {instagramHandle || "Instagram"}
-          </a>
-        </div>
-        <div className="navigation__right-buttons navigation__location">
-          <p>{location}</p>
-        </div>
-      </div>
+    <nav className="fixed left-0 top-0 z-10 flex w-full justify-between py-6 margin-px-1">
+      <Link href="/" aria-label="back to home" className="flex items-center cols-w-3">
+        {logoSvg ? (
+          <span
+            className="h-[3rem] md:h-[1.2rem] block"
+            dangerouslySetInnerHTML={{ __html: logoSvg }}
+          />
+        ) : (
+          <span className="text-sm tracking-widest uppercase">Vvisual</span>
+        )}
+      </Link>
+      <button
+        onClick={onMenuOpen}
+        aria-label="Open menu"
+        className="flex flex-col justify-center gap-[5px] cursor-pointer bg-transparent border-0 p-0"
+      >
+        <span className="block w-6 h-px bg-black" />
+        <span className="block w-6 h-px bg-black" />
+      </button>
     </nav>
   );
 }
