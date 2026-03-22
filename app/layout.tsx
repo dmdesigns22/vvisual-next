@@ -2,28 +2,23 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const arnoPro = localFont({
-  src: "../public/fonts/ArnoPro-Regular.otf",
-  weight: "300",
+const neueMontreal = localFont({
+  src: "../public/fonts/NeueMontreal-Bold.woff2",
+  weight: "700",
   style: "normal",
-  variable: "--font-arno",
+  variable: "--font-nm",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Serena Congiu",
-  description:
-    "Serena Congiu, a Milan-born makeup artist with a passion for color and image, brings her expertise from Teatro alla Scala Academy to the Italian and international creative scene.",
+  title: "Vvisual",
+  description: "Vvisual — model management agency",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${arnoPro.variable} ${arnoPro.className}`}>
+      <body className={`${neueMontreal.variable} font-nm bg-white text-black`}>
         {children}
       </body>
     </html>
