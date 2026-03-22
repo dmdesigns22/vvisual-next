@@ -4,10 +4,10 @@ import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./sanity/schemas";
 
 export default defineConfig({
-  name: "serena-congiu",
-  title: "Serena Congiu",
-  projectId: "arf6yojc",
-  dataset: "production",
+  name: "vvisual",
+  title: "Vvisual",
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
   basePath: "/studio",
   plugins: [structureTool(), visionTool()],
   schema: {
